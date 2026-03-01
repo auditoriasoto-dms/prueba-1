@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard 3D - Auditoría</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f4f7f9;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            gap: 40px;
+        }
+        .text-box {
+            flex: 1;
+        }
+        .label-3d {
+            background: #1abc9c; /* Color de tu referencia 6527.png */
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px 30px 30px 0;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 3px 3px 10px rgba(26, 188, 156, 0.3);
+        }
+        .chart-box {
+            width: 300px;
+            height: 300px;
+            /* Efecto de sombra para dar volumen al gráfico completo */
+            filter: drop-shadow(0px 15px 15px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="section">
+        <div class="text-box">
+            <div class="label-3d">2. ¿Explicación de la causa del problema?</div>
+            <p style="color: #555;">Análisis detallado de la respuesta técnica brindada al usuario.</p>
+        </div>
+        <div class="chart-box">
+            <canvas id="chart1"></canvas>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="text-box">
+            <div class="label-3d" style="background: #2c3e50;">3. ¿Satisfacción con la solución?</div>
+            <p style="color: #555;">Atendido por: <strong>Daniel Moreno Soto</strong></p>
+        </div>
+        <div class="chart-box">
+            <canvas id="chart2"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    const config1 = {
+        type: 'pie',
+        data: {
+            labels: ['Amable (37)', 'Explicación (35)', 'Dudas (43)', 'Otras (3)'],
+            datasets: [{
+                data: [37, 35, 43, 3],
+                backgroundColor: ['#1abc9c', '#3498db', '#9b59b6', '#e74c3c'],
+                borderWidth: 3,
+                borderColor: '#ffffff',
+                hoverOffset: 20 // Hace que el segmento se "separe" al tocarlo, como en la imagen 8373.jpg
+            }]
+        },
+        options: { plugins: { legend: { display: false } } }
+    };
+
+    const config2 = {
+        type: 'doughnut',
+        data: {
+            labels: ['Sí (60)', 'No (1)'],
+            datasets: [{
+                data: [60, 1],
+                backgroundColor: ['#34495e', '#e67e22'],
+                borderWidth: 5,
+                borderColor: '#ffffff',
+                hoverOffset: 15
+            }]
+        },
+        options: { cutout: '65%', plugins: { legend: { display: false } } }
+    };
+
+    new Chart(document.getElementById('chart1'), config1);
+    new Chart(document.getElementById('chart2'), config2);
+</script>
+
+</body>
+</html>
